@@ -1,0 +1,8 @@
+fastapi
+langchain
+langchain-core
+langchain-openai
+chromadb==1.5.9
+pydantic
+python-dotenv
+uvicorn

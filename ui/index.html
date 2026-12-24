@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat">
+    <header class="chat__header">
+      <div class="chat__brand">
+        <div class="chat__titles">
+          <h1 class="chat__title">Policy Assistant</h1>
+        </div>
+      </div>
+      <button
+        id="downloadBtn"
+        class="chat__iconbtn"
+        type="button"
+        title="Download conversation"
+        aria-label="Download conversation"
+        disabled
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 0-2h14a1 1 0 0 1 0 2H5z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="chat__messages" id="messages" aria-live="polite">
+      <div class="msg msg--bot">
+        <div class="msg__bubble">Hi! I'm your company policy assistant. I'm here to answer your policy questions. What would you like to know?</div>
+      </div>
+    </main>
+
+    <form class="chat__inputbar" id="inputForm" autocomplete="off">
+      <textarea
+        id="input"
+        class="chat__input"
+        rows="1"
+        placeholder="Ask a question"
+      ></textarea>
+      <button type="submit" id="sendBtn" class="chat__send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.18L4.2 11.5 14 12l-9.8.5-2.19 6.72a1 1 0 0 0 1.39 1.18z" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

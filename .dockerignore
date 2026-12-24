@@ -1,0 +1,10 @@
+.git
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+data
+.build-id
+chroma_data
+.pytest_cache

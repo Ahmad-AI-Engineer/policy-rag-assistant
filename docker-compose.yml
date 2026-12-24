@@ -1,0 +1,61 @@
+x-app: &app
+  image: axiom-policy-rag:latest
+
+services:
+  chroma_db:
+    <<: *app
+    build: .
+    env_file: .env
+    environment:
+      CHROMA_HOST: localhost
+      CHROMA_PORT: "8000"
+      INGESTION_DOCS_DIR: /app/ingestion_docs
+    command: ["python", "ingestion_pipeline.py", "--start-chroma"]
+    volumes:
+      - chroma_data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import urllib.request; assert Path('/tmp/axiom-policy-ingestion-ready').is_file(); urllib.request.urlopen('http://localhost:8000/api/v2/heartbeat', timeout=3).read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10m
+    restart: unless-stopped
+
+  agent:
+    <<: *app
+    pull_policy: never
+    container_name: axiom-policy-agent
+    env_file: .env
+    environment:
+      CHROMA_HOST: chroma_db
+      CHROMA_PORT: "8000"
+    depends_on:
+      chroma_db:
+        condition: service_healthy
+    ports:
+      - "8006:8006"
+    command: ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8006"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8006/openapi.json', timeout=3).read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  ui:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./ui:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      agent:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
